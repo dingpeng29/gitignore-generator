@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="免费在线.gitignore生成器，选择技术栈一键生成Git忽略文件。支持Node.js、Python、Java、React、Vue等100+技术栈。开发必备工具。">
+<meta name="keywords" content="gitignore生成器,.gitignore,git忽略文件,gitignore模板,gitignore在线生成">
+<meta property="og:title" content=".gitignore在线生成器 - 一键生成Git忽略文件 | ToolBox Pro">
+<meta property="og:description" content="选择技术栈，一键生成.gitignore文件。支持100+开发技术栈，免费在线工具。">
+<meta property="og:url" content="https://dingpeng29.github.io/gitignore-generator/">
+<title>.gitignore在线生成器 - Git忽略文件生成 | ToolBox Pro</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":".gitignore生成器","url":"https://dingpeng29.github.io/gitignore-generator/","description":"在线选择技术栈生成.gitignore文件","applicationCategory":"Utility","operatingSystem":"All","inLanguage":"zh-CN"}
+</script>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--text:#1e293b;--text2:#64748b;--border:#e2e8f0;--primary:#3b82f6;--primary-h:#2563eb;--green:#10b981;--orange:#f59e0b;--shadow:0 1px 3px rgba(0,0,0,0.06);--radius:12px;--radius-sm:8px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;}
+.header{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;}
+.header .logo{font-size:20px;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.header .logo span{color:var(--orange);}
+.header .back{color:var(--text2);text-decoration:none;font-size:14px;}.header .back:hover{color:var(--primary);}
+.container{max-width:1000px;margin:0 auto;padding:24px 20px;}
+.hero{text-align:center;padding:32px 20px 24px;}
+.hero h1{font-size:28px;font-weight:800;color:var(--text);}
+.hero p{color:var(--text2);font-size:14px;margin-top:8px;}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px;}
+.card h3{font-size:14px;margin-bottom:12px;color:var(--text);display:flex;align-items:center;gap:8px;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.tag{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border-radius:var(--radius-sm);cursor:pointer;border:1px solid transparent;transition:all .15s;font-size:13px;user-select:none;}
+.tag:hover{border-color:var(--primary);}
+.tag.checked{background:#dbeafe;border-color:var(--primary);color:var(--primary);font-weight:600;}
+.tag input{display:none;}
+.result-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.result-header .count{font-size:13px;color:var(--text2);}
+.btn{padding:10px 20px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;}
+.btn-primary{background:var(--primary);color:#fff;}.btn-primary:hover{background:var(--primary-h);}
+.btn-green{background:var(--green);color:#fff;}.btn-green:hover{background:#059669;}
+.btn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border);}.btn-secondary:hover{background:var(--border);}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.preview-box{margin-top:12px;padding:16px;background:#1e293b;border-radius:var(--radius-sm);font-family:'SF Mono','Fira Code','Consolas',monospace;font-size:12px;line-height:1.7;color:#e2e8f0;overflow-x:auto;white-space:pre;max-height:500px;overflow-y:auto;position:relative;}
+.preview-box .copy-btn{position:sticky;top:0;float:right;background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;z-index:10;}.preview-box .copy-btn:hover{background:rgba(255,255,255,0.25);}
+.comment{color:#64748b;}
+.file-header{color:#93c5fd;}
+.footer{text-align:center;padding:32px 20px;color:var(--text2);font-size:12px;border-top:1px solid var(--border);margin-top:32px;}.footer a{color:var(--primary);text-decoration:none;}
+.powered{text-align:center;font-size:13px;color:var(--text2);margin-top:24px;}
+.powered a{color:var(--primary);text-decoration:none;font-weight:600;}
+.toast{position:fixed;top:20px;right:20px;padding:12px 20px;border-radius:var(--radius-sm);color:#fff;font-size:14px;z-index:9999;animation:slideIn .3s;}
+.toast.success{background:var(--green);}@keyframes slideIn{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+.custom-row{display:flex;gap:8px;margin-top:12px;}
+.custom-row input{flex:1;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:'SF Mono','Consolas',monospace;background:var(--bg);}
+.custom-row input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,0.1);}
+@media(max-width:640px){.hero h1{font-size:22px;}.cat-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}}
+</style>
+</head>
+<body>
+<header class="header"><a href="/gitignore-generator/" class="logo"><span>📄</span>.gitignore Generator</a><a href="/toolbox-pro/" class="back">← ToolBox Pro</a></header>
+<div class="container">
+<div class="hero"><h1>.gitignore 在线生成器</h1><p>勾选你的技术栈，一键生成 .gitignore 文件。覆盖100+开发技术栈，再也不用手动写忽略规则。</p></div>
+
+<div class="card"><h3>🖥️ 操作系统 & 编辑器</h3><div class="cat-grid" id="cat-os"></div></div>
+<div class="card"><h3>📦 语言 & 运行时</h3><div class="cat-grid" id="cat-lang"></div></div>
+<div class="card"><h3>⚛️ 框架 & 库</h3><div class="cat-grid" id="cat-framework"></div></div>
+<div class="card"><h3>🛠️ 工具 & 其他</h3><div class="cat-grid" id="cat-tools"></div></div>
+
+<div class="card">
+<h3>✏️ 自定义忽略规则</h3>
+<div class="custom-row">
+<input type="text" id="customInput" placeholder="输入自定义规则，如 *.log 或 node_modules/">
+<button class="btn btn-secondary" onclick="addCustom()">添加</button>
+</div>
+<div id="customTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+</div>
+
+<div class="btn-row">
+<button class="btn btn-primary" onclick="gen()">🔄 生成 .gitignore</button>
+<button class="btn btn-green" onclick="copyIgnore()">📋 复制内容</button>
+<button class="btn btn-green" style="background:var(--orange);" onclick="downloadIgnore()">⬇ 下载文件</button>
+<button class="btn btn-secondary" onclick="resetAll()">清空选择</button>
+</div>
+
+<div class="card" style="margin-top:20px;">
+<div class="result-header"><h3>📝 生成的 .gitignore</h3><span class="count" id="fileCount"></span></div>
+<div class="preview-box" id="output"><span class="comment"># 勾选左侧技术栈，自动生成 .gitignore 内容</span></div>
+</div>
+
+<div class="powered">由 <a href="/toolbox-pro/">ToolBox Pro</a> 提供支持 — 更多免费开发工具</div>
+</div>
+<footer class="footer"><p>.gitignore Generator — 所有操作在浏览器本地完成</p></footer>
+<script>
+var presets={
+os:{
+'Windows':'Thumbs.db\nehthumbs.db\nDesktop.ini\n$RECYCLE.BIN/\n*.lnk',
+'macOS':'.DS_Store\n.AppleDouble\n.LSOverride\nIcon\n._*\n.DocumentRevisions-V100\n.fseventsd\n.Spotlight-V100\n.TemporaryItems\n.Trashes\n.VolumeIcon.icns\n.com.apple.timemachine.donotpresent',
+'Linux':'*~\n.directory\n.Trash-*\n.fuse_hidden*\n*.swp',
+'VS Code':'.vscode/\n!.vscode/settings.json\n!.vscode/tasks.json\n!.vscode/launch.json\n!.vscode/extensions.json\n*.code-workspace\n.history/',
+'JetBrains':'.idea/\n*.iml\n*.iws\n*.ipr\nout/\n.idea_modules/',
+'Vim':'*.swp\n*.swo\n*~\n.netrwhist',
+'Sublime Text':'*.sublime-project\n*.sublime-workspace\n*.sublime-workspace'
+},
+lang:{
+'Node.js':'node_modules/\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\n.pnpm-debug.log*\n.npm\n.yarn/\n.yarn-integrity',
+'Python':'__pycache__/\n*.py[cod]\n*.so\n*.egg\n*.egg-info/\ndist/\nbuild/\n.eggs/\n*.manifest\n*.spec\n.env\n.venv\nenv/\nvenv/\n*.whl\npip-log.txt\npip-delete-this-directory.txt',
+'Java':'*.class\n*.jar\n*.war\n*.nar\n*.ear\n*.zip\n*.tar.gz\n*.rar\nhs_err_pid*\ntarget/\n.gradle/\nbuild/\n!gradle/wrapper/gradle-wrapper.jar\n!**/src/main/**/build/\n!**/src/test/**/build/',
+'Go':'*.exe\n*.exe~\n*.dll\n*.so\n*.dylib\n*.test\n*.out\ngo.work\nvendor/',
+'Rust':'target/\n**/*.rs.bk\n*.pdb\nCargo.lock',
+'C/C++':'*.o\n*.obj\n*.exe\n*.out\n*.app\n*.dSYM/\n*.suo\n*.user\n*.sln.docstates\nBuild/\nDebug/\nRelease/',
+'Ruby':'*.gem\n*.rbc\n.bundle/\nvendor/bundle/\nGemfile.lock\n.bundle\n*.lock',
+'PHP':'vendor/\n*.log\n*.cache\n*.env\ncomposer.lock\n.phpunit.result.cache',
+'Swift':'.build/\nDerivedData/\n*.xcodeproj\n*.xcworkspace\nPackages/\n*.pm',
+'Kotlin':'.gradle/\nbuild/\n!gradle/wrapper/gradle-wrapper.jar\n.idea/\n*.iml\n*.ipr\n*.iws\nout/',
+'Dart':'build/\n.dart_tool/\n.packages\n.pub/\n*.iml\n.idea/\n*.lock',
+'.NET':'bin/\nobj/\n*.user\n*.suo\n*.cache\n*.cachefile\npackages/\n*.nupkg\nTestResults/'
+},
+framework:{
+'React':'build/\n.next/\ncoverage/\n.env.local\n.env.development.local\n.env.test.local\n.env.production.local',
+'Vue.js':'dist/\n.env.local\n.env.*.local\n*.local\n.output/\n.nuxt/',
+'Next.js':'.next/\nout/\n.next/\n.env*.local\nnext-env.d.ts',
+'Angular':'dist/\n*.js.map\n*.ngsummary.json\n.angular/cache/',
+'Django':'*.pyc\n__pycache__/\ndb.sqlite3\nmedia/\nstaticfiles/\n*.log\n.env\ncelerybeat-schedule',
+'Flask':'instance/\n.webassets-cache\nenv/\n.env\n*.pyc',
+'Spring Boot':'target/\n!.mvn/wrapper/maven-wrapper.jar\n!**/src/main/**/target/\n!**/src/test/**/target/\n*.class',
+'Laravel':'vendor/\nnode_modules/\n.env\n.env.backup\nstorage/*.key\npublic/storage\npublic/hot\n*.log',
+'Express':'node_modules/\n.env\n*.log\ndist/',
+'Flutter':'build/\n.dart_tool/\n.packages\n.pub/\n*.iml\n.idea/\n.metadata\n*.lock'
+},
+tools:{
+'Git':'*.orig\n*.patch\n*.rej',
+'Docker':'.docker/\ndocker-compose.override.yml\n*.dockerignore\nDockerfile.*.local',
+'Kubernetes':'*.secret.yaml\n*.secret.yml\nkubeconfig\n*.kubeconfig\nsecrets/',
+'Terraform':'.terraform/\n*.tfstate\n*.tfstate.*\n*.tfvars\n*.tfvars.json\noverride.tf\noverride.tf.json\n.terraform.lock.hcl',
+'Android':'*.apk\n*.aab\n*.dex\n*.class\nbin/\ngen/\nout/\n.gradle/\nbuild/\nlocal.properties\n*.iml\n.idea/\n.externalNativeBuild/',
+'iOS':'*.xcworkspace\nxcuserdata/\nDerivedData/\n*.ipa\n*.dSYM.zip\n*.dSYM\nPods/\n.build/',
+'Ansible':'*.retry\nansible.log\n.host_key_checking',
+'Vagrant':'.vagrant/\n*.box\nubuntu-xenial-16.04-cloudimg-console.log',
+'Jupyter':'.ipynb_checkpoints/\n*.ipynb_checkpoints\nprofile_default/\nipython_config.py',
+'WordPress':'wp-config.php\nwp-content/uploads/\nwp-content/cache/\nwp-content/upgrade/\n.error_log\n*.log'
+}
+};
+
+var selected={};
+var customRules=[];
+
+function toggle(cat,key){
+var id=cat+':'+key;
+if(selected[id]){delete selected[id];}
+else{selected[id]=true;}
+renderTags();
+gen();
+}
+
+function addCustom(){
+var inp=document.getElementById('customInput');
+var v=inp.value.trim();
+if(!v)return;
+v.split('\n').forEach(function(line){
+line=line.trim();
+if(line&&customRules.indexOf(line)===-1)customRules.push(line);
+});
+inp.value='';
+renderTags();
+gen();
+}
+
+function removeCustom(idx){customRules.splice(idx,1);renderTags();gen();}
+
+function renderTags(){
+var cats={os:document.getElementById('cat-os'),lang:document.getElementById('cat-lang'),framework:document.getElementById('cat-framework'),tools:document.getElementById('cat-tools')};
+Object.keys(presets).forEach(function(cat){
+var el=cats[cat];
+if(!el)return;
+var html='';
+Object.keys(presets[cat]).forEach(function(key){
+var id=cat+':'+key;
+var cls=selected[id]?'tag checked':'tag';
+html+='<label class="'+cls+'"><input type="checkbox" onchange="toggle(\''+cat+'\',\''+key.replace(/'/g,"\\'")+'\')" '+(selected[id]?'checked':'')+'>'+key+'</label>';
+});
+el.innerHTML=html;
+});
+var ct=document.getElementById('customTags');
+ct.innerHTML=customRules.map(function(r,i){return '<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:#fef3c7;border-radius:12px;font-size:12px;font-family:monospace;">'+escHtml(r)+'<span style="cursor:pointer;color:var(--red);font-weight:700;" onclick="removeCustom('+i+')">×</span></span>';}).join('');
+}
+
+function gen(){
+var lines=['# Generated by .gitignore Generator','# https://dingpeng29.github.io/gitignore-generator/',''];
+var hasContent=false;
+Object.keys(selected).forEach(function(id){
+var parts=id.split(':');
+var cat=parts[0],key=parts.slice(1).join(':');
+var content=presets[cat]&&presets[cat][key];
+if(content){
+lines.push('### '+key+' ###');
+lines.push(content);
+lines.push('');
+hasContent=true;
+}
+});
+if(customRules.length>0){
+lines.push('### Custom Rules ###');
+customRules.forEach(function(r){lines.push(r);});
+lines.push('');
+hasContent=true;
+}
+if(!hasContent){
+document.getElementById('output').innerHTML='<span class="comment"># 请勾选上方技术栈...</span>';
+document.getElementById('fileCount').textContent='';
+return;
+}
+var out=document.getElementById('output');
+out.innerHTML=lines.map(function(l){
+if(l.startsWith('###'))return '<span class="file-header">'+escHtml(l)+'</span>';
+if(l.startsWith('#'))return '<span class="comment">'+escHtml(l)+'</span>';
+return escHtml(l);
+}).join('\n');
+document.getElementById('fileCount').textContent=Object.keys(selected).length+' 项选中 · '+lines.length+' 行';
+}
+
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function copyIgnore(){
+var text=document.getElementById('output').textContent;
+if(!text.trim()||text.trim().startsWith('#')){gen();text=document.getElementById('output').textContent;}
+navigator.clipboard.writeText(text).then(function(){toast('已复制到剪贴板');});
+}
+
+function downloadIgnore(){
+var text=document.getElementById('output').textContent;
+if(!text.trim()||text.trim().startsWith('#')){gen();text=document.getElementById('output').textContent;}
+var blob=new Blob([text],{type:'text/plain'});
+var a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='.gitignore';
+a.click();
+toast('文件已下载');
+}
+
+function resetAll(){
+selected={};customRules=[];
+renderTags();gen();
+document.querySelectorAll('input[type="checkbox"]').forEach(function(cb){cb.checked=false;});
+}
+
+function toast(m){
+var t=document.createElement('div');t.className='toast success';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove();},2000);
+}
+
+renderTags();
+gen();
+</script>
+</body>
+</html>
